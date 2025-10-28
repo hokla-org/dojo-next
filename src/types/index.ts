@@ -1,5 +1,6 @@
 export interface Photo {
   id: number;
+  albumId: number;
   title: string;
   url: string;
   thumbnailUrl: string;
@@ -12,16 +13,7 @@ export interface Joke {
   punchline: string;
 }
 
-export interface User {
-  id: number;
-  name: string;
-  email: string;
-  username: string;
-}
-
 export interface AppData {
   photos: Photo[];
   jokes: Joke[];
-  users: User[];
 }
-

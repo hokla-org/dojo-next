@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
-import { fetchAllData } from '../api/api';
-import { AppData, Photo, Joke } from '../types';
-import './Home.css';
+import { useEffect, useState } from "react";
+import { fetchAllData } from "../api/api";
+import { AppData, Joke } from "../types";
+import "./Home.css";
 
 export function Home() {
   const [data, setData] = useState<AppData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editingJoke, setEditingJoke] = useState<number | null>(null);
-  const [editedText, setEditedText] = useState({ setup: '', punchline: '' });
+  const [editedText, setEditedText] = useState({ setup: "", punchline: "" });
 
   useEffect(() => {
     fetchAllData()
@@ -20,14 +20,20 @@ export function Home() {
   const handlePhotoOrderUp = (index: number) => {
     if (!data || index === 0) return;
     const newPhotos = [...data.photos];
-    [newPhotos[index], newPhotos[index - 1]] = [newPhotos[index - 1], newPhotos[index]];
+    [newPhotos[index], newPhotos[index - 1]] = [
+      newPhotos[index - 1],
+      newPhotos[index],
+    ];
     setData({ ...data, photos: newPhotos });
   };
 
   const handlePhotoOrderDown = (index: number) => {
     if (!data || index === data.photos.length - 1) return;
     const newPhotos = [...data.photos];
-    [newPhotos[index], newPhotos[index + 1]] = [newPhotos[index + 1], newPhotos[index]];
+    [newPhotos[index], newPhotos[index + 1]] = [
+      newPhotos[index + 1],
+      newPhotos[index],
+    ];
     setData({ ...data, photos: newPhotos });
   };
 
@@ -38,7 +44,7 @@ export function Home() {
 
   const saveJoke = (jokeId: number) => {
     if (!data) return;
-    const newJokes = data.jokes.map(j =>
+    const newJokes = data.jokes.map((j) =>
       j.id === jokeId ? { ...j, ...editedText } : j
     );
     setData({ ...data, jokes: newJokes });
@@ -47,7 +53,7 @@ export function Home() {
 
   const cancelEdit = () => {
     setEditingJoke(null);
-    setEditedText({ setup: '', punchline: '' });
+    setEditedText({ setup: "", punchline: "" });
   };
 
   if (loading) {
@@ -95,7 +101,6 @@ export function Home() {
           ))}
         </div>
       </section>
-
       <section className="section">
         <h2>😂 Jokes</h2>
         <p className="subtitle">Click on a joke to edit it</p>
@@ -107,19 +112,29 @@ export function Home() {
                   <input
                     type="text"
                     value={editedText.setup}
-                    onChange={(e) => setEditedText({ ...editedText, setup: e.target.value })}
+                    onChange={(e) =>
+                      setEditedText({ ...editedText, setup: e.target.value })
+                    }
                     placeholder="Setup"
                     className="joke-input"
                   />
                   <input
                     type="text"
                     value={editedText.punchline}
-                    onChange={(e) => setEditedText({ ...editedText, punchline: e.target.value })}
+                    onChange={(e) =>
+                      setEditedText({
+                        ...editedText,
+                        punchline: e.target.value,
+                      })
+                    }
                     placeholder="Punchline"
                     className="joke-input"
                   />
                   <div className="joke-buttons">
-                    <button onClick={() => saveJoke(joke.id)} className="btn-save">
+                    <button
+                      onClick={() => saveJoke(joke.id)}
+                      className="btn-save"
+                    >
                       Save
                     </button>
                     <button onClick={cancelEdit} className="btn-cancel">
@@ -128,7 +143,10 @@ export function Home() {
                   </div>
                 </div>
               ) : (
-                <div onClick={() => startEditingJoke(joke)} className="joke-content">
+                <div
+                  onClick={() => startEditingJoke(joke)}
+                  className="joke-content"
+                >
                   <p className="joke-setup">{joke.setup}</p>
                   <p className="joke-punchline">{joke.punchline}</p>
                   <span className="joke-type">{joke.type}</span>
@@ -138,20 +156,6 @@ export function Home() {
           ))}
         </div>
       </section>
-
-      <section className="section">
-        <h2>👥 Users</h2>
-        <div className="users-list">
-          {data.users.map((user) => (
-            <div key={user.id} className="user-card">
-              <h3>{user.name}</h3>
-              <p>@{user.username}</p>
-              <p className="user-email">{user.email}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
-
