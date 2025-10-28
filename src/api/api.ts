@@ -19,11 +19,14 @@ export async function fetchJokes(): Promise<Joke[]> {
   // Fetching specific jokes by ID to ensure static data
   const jokeIds = [1, 2, 3];
   const promises = jokeIds.map((id) =>
-    fetch(`https://official-joke-api.appspot.com/jokes/${id}`).then((res) =>
-      res.json()
-    )
+    fetch(`https://official-joke-api.appspot.com/jokes/${id}`)
+      .then((res) => res.json())
+      .then(
+        (data) =>
+          new Promise((resolve) => setTimeout(() => resolve(data), 10000))
+      )
   );
-  return Promise.all(promises);
+  return Promise.all(promises) as Promise<Joke[]>;
 }
 
 export async function fetchAllData(): Promise<AppData> {
