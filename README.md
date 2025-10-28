@@ -1,55 +1,43 @@
-# React 19 + TypeScript Simple Web App
+# Dojo Next.js
 
-A simple React 19 application with TypeScript that fetches and displays static data from multiple APIs.
-
-## Features
-
-- 📸 **Photo Gallery**: Displays photos from Picsum Photos (static seeds)
-- 😂 **Jokes**: Fetches jokes from Official Joke API
-- 🔄 **Interactive**: Reorder photos and edit jokes
-- 🎨 **Modern UI**: Beautiful gradient background with card-based layout
-
-## Tech Stack
-
-- React 19
-- TypeScript
-- Vite
-- React Router DOM
+Simple Next.js application with TypeScript that displays photos and jokes.
 
 ## Getting Started
 
-### Install Dependencies
+First, install the dependencies:
 
 ```bash
 npm install
 ```
 
-### Run Development Server
+Then, run the development server:
 
 ```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### Build for Production
+## Migration Notes
+
+This app has been migrated from Vite + React to Next.js:
+- Using Next.js 15 with App Router
+- All components remain client-side for now
+- API calls are handled client-side
+- CSS modules and styles are imported directly
+
+## Project Structure
+
+- `/app` - Next.js app router pages and layouts
+- `/src/components` - React components
+- `/src/api` - API functions
+- `/src/types` - TypeScript type definitions
+
+## Build
+
+To create a production build:
 
 ```bash
 npm run build
+npm start
 ```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Routes
-
-- `/home` - Main page with photos and jokes
-- `/` - Redirects to `/home`
-
-## API Sources
-
-- **Photos**: [Picsum Photos](https://picsum.photos/) - Static images using seed values
-- **Jokes**: [Official Joke API](https://official-joke-api.appspot.com/) - Fixed joke IDs for consistent data

@@ -1,11 +1,13 @@
-import { ErrorMessage, Loading } from "../components/common";
-import { JokesList } from "../components/jokes";
-import { PhotoGallery } from "../components/photos";
-import { useAppData } from "../hooks/useAppData";
-import { Joke, Photo } from "../types";
-import "./Home.css";
+"use client";
 
-export function Home() {
+import { ErrorMessage, Loading } from "@/components/common";
+import { JokesList } from "@/components/jokes";
+import { PhotoGallery } from "@/components/photos";
+import { useAppData } from "@/hooks/useAppData";
+import { Joke, Photo } from "@/types";
+import "../Home.css";
+
+export default function Home() {
   const { data, loading, error, setData } = useAppData();
 
   const handlePhotosReorder = (newPhotos: Photo[]) => {
