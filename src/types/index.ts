@@ -13,7 +13,9 @@ export interface Joke {
   punchline: string;
 }
 
-export interface AppData {
-  photos: Photo[];
-  jokes: Joke[];
+export interface Pokemon {
+  id: number;
+  name: string;
+  weight: number;
+  imageUrl: string;
 }

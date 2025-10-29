@@ -1,10 +1,11 @@
-import { AppData, Joke, Photo } from "../types";
+import { Joke, Photo, Pokemon } from "../types";
+import { simulateLoading } from "./simulateLoading";
 
-// Using JSONPlaceholder API with fixed IDs to ensure static data
 const PHOTO_IDS = [1, 2, 3, 4, 5];
+const POKEMON_IDS = [1, 4, 7, 25, 133];
 
 export async function fetchPhotos(): Promise<Photo[]> {
-  // Using fixed seed values to ensure static images
+  await simulateLoading();
   return PHOTO_IDS.map((id) => ({
     id: id,
     albumId: id,
@@ -14,23 +15,32 @@ export async function fetchPhotos(): Promise<Photo[]> {
   }));
 }
 
-// Using fixed joke IDs from the official-joke-api
 export async function fetchJokes(): Promise<Joke[]> {
-  // Fetching specific jokes by ID to ensure static data
   const jokeIds = [1, 2, 3];
   const promises = jokeIds.map((id) =>
-    fetch(`https://official-joke-api.appspot.com/jokes/${id}`)
-      .then((res) => res.json())
-      .then(
-        (data) =>
-          new Promise((resolve) => setTimeout(() => resolve(data), 10000))
-      )
+    fetch(`https://official-joke-api.appspot.com/jokes/${id}`, {
+      cache: "no-store",
+    }).then((res) => res.json())
   );
-  return Promise.all(promises) as Promise<Joke[]>;
+  const jokes = await Promise.all(promises);
+
+  await simulateLoading();
+  return jokes as Joke[];
 }
 
-export async function fetchAllData(): Promise<AppData> {
-  const [photos, jokes] = await Promise.all([fetchPhotos(), fetchJokes()]);
+export async function fetchPokemon(): Promise<Pokemon[]> {
+  const promises = POKEMON_IDS.map((id) =>
+    fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
+      cache: "no-store",
+    }).then((res) => res.json())
+  );
+  const pokemonData = await Promise.all(promises);
 
-  return { photos, jokes };
+  await simulateLoading();
+  return pokemonData.map((p) => ({
+    id: p.id,
+    name: p.name,
+    weight: p.weight,
+    imageUrl: p.sprites.front_default,
+  }));
 }

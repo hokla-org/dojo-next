@@ -1,13 +1,17 @@
+"use client";
+
+import { useState } from "react";
 import { Joke } from "../../types";
 import { JokeCard } from "./JokeCard";
 import "./JokesList.css";
 
 interface JokesListProps {
-  jokes: Joke[];
-  onUpdate: (jokes: Joke[]) => void;
+  initialJokes: Joke[];
 }
 
-export function JokesList({ jokes, onUpdate }: JokesListProps) {
+export function JokesList({ initialJokes }: JokesListProps) {
+  const [jokes, setJokes] = useState<Joke[]>(initialJokes);
+
   const handleJokeUpdate = (
     jokeId: number,
     setup: string,
@@ -16,7 +20,7 @@ export function JokesList({ jokes, onUpdate }: JokesListProps) {
     const updatedJokes = jokes.map((j) =>
       j.id === jokeId ? { ...j, setup, punchline } : j
     );
-    onUpdate(updatedJokes);
+    setJokes(updatedJokes);
   };
 
   return (
