@@ -1,6 +1,9 @@
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const DEFAULT_LOADING_TIME_MS = 3000;
 
-export const simulateLoading = async () => {
+export const simulateLoading = async (
+  delayMs: number = DEFAULT_LOADING_TIME_MS
+) => {
   let loadingProgress = 0;
   const interval = setInterval(() => {
     loadingProgress += 10;
@@ -9,6 +12,6 @@ export const simulateLoading = async () => {
       clearInterval(interval);
       console.log("Loading complete");
     }
-  }, 1000);
-  await delay(10000);
+  }, delayMs / 10);
+  await delay(delayMs);
 };
