@@ -1,31 +1,13 @@
 "use client";
 
-import { fetchPhotos } from "@/api/api";
 import { Photo } from "@/types";
-import { useEffect, useState } from "react";
-import { ErrorMessage, Loading } from "../common";
 import "./PagesStyles.css";
 
-export function GalleryPage() {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+type GalleryPageProps = {
+  photos: Photo[];
+};
 
-  useEffect(() => {
-    fetchPhotos()
-      .then(setPhotos)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) {
-    return <Loading message="Loading photos..." />;
-  }
-
-  if (error) {
-    return <ErrorMessage message={error} />;
-  }
-
+export function GalleryPage({ photos }: GalleryPageProps) {
   return (
     <div className="page-container">
       <h1>📸 Photo Gallery</h1>
