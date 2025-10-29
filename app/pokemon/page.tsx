@@ -1,5 +1,8 @@
+import { fetchPokemon } from "@/api/api";
 import { PokemonPage } from "@/components/pages";
 
-export default function Pokemon() {
-  return <PokemonPage />;
+export default async function Pokemon() {
+  const pokemonList = await fetchPokemon();
+
+  return <PokemonPage pokemonList={pokemonList} />;
 }

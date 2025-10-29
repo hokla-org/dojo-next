@@ -1,31 +1,13 @@
 "use client";
 
-import { fetchPokemon } from "@/api/api";
 import { Pokemon } from "@/types";
-import { useEffect, useState } from "react";
-import { ErrorMessage, Loading } from "../common";
 import "./PagesStyles.css";
 
-export function PokemonPage() {
-  const [pokemon, setPokemon] = useState<Pokemon[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+type PokemonPageProps = {
+  pokemonList: Pokemon[];
+};
 
-  useEffect(() => {
-    fetchPokemon()
-      .then(setPokemon)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) {
-    return <Loading message="Loading pokemons..." />;
-  }
-
-  if (error) {
-    return <ErrorMessage message={error} />;
-  }
-
+export function PokemonPage({ pokemonList }: PokemonPageProps) {
   return (
     <div className="page-container">
       <h1>⚡ Pokémon Collection</h1>
@@ -33,7 +15,7 @@ export function PokemonPage() {
         Server-side rendered Pokémon with their stats
       </p>
       <div className="pokemon-grid">
-        {pokemon.map((p) => (
+        {pokemonList.map((p) => (
           <div key={p.id} className="pokemon-card">
             <img src={p.imageUrl} alt={p.name} className="pokemon-image" />
             <h3 className="pokemon-name">{p.name}</h3>
