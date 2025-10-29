@@ -1,13 +1,31 @@
 "use client";
 
+import { fetchPokemon } from "@/api/api";
 import { Pokemon } from "@/types";
+import { useEffect, useState } from "react";
+import { ErrorMessage, Loading } from "../common";
 import "./PagesStyles.css";
 
-interface PokemonPageProps {
-  pokemon: Pokemon[];
-}
+export function PokemonPage() {
+  const [pokemon, setPokemon] = useState<Pokemon[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-export function PokemonPage({ pokemon }: PokemonPageProps) {
+  useEffect(() => {
+    fetchPokemon()
+      .then(setPokemon)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return <Loading message="Loading pokemons..." />;
+  }
+
+  if (error) {
+    return <ErrorMessage message={error} />;
+  }
+
   return (
     <div className="page-container">
       <h1>⚡ Pokémon Collection</h1>
@@ -26,4 +44,3 @@ export function PokemonPage({ pokemon }: PokemonPageProps) {
     </div>
   );
 }
-
