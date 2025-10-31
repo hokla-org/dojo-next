@@ -1,5 +1,7 @@
+"use client";
+
+import { Joke } from "@/types";
 import { useState } from "react";
-import { Joke } from "../../types";
 
 interface JokeCardProps {
   joke: Joke;
