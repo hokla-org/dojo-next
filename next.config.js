@@ -3,6 +3,7 @@ const nextConfig = {
   images: {
     domains: ["picsum.photos"],
   },
+  cacheComponents: true,
 };
 
 module.exports = nextConfig;
